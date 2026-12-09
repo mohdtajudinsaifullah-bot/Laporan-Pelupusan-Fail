@@ -16,7 +16,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
 
-  <!-- GLOBAL LOADING OVERLAY -->
+  <!-- LOADING OVERLAY -->
   <div id="loadingOverlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden flex items-center justify-center">
     <div class="bg-white px-6 py-5 rounded-xl shadow-xl flex items-center gap-4">
       <div class="loader ease-linear rounded-full border-4 border-slate-200 h-8 w-8"></div>
@@ -24,12 +24,10 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast" class="fixed top-5 right-5 z-50 hidden px-5 py-3 rounded-lg shadow-lg text-white font-medium text-sm transition-all"></div>
+  <!-- TOAST -->
+  <div id="toast" class="fixed top-5 right-5 z-50 hidden px-5 py-3 rounded-lg shadow-lg text-white font-medium text-sm"></div>
 
-  <!-- ========================================== -->
   <!-- HALAMAN LOG MASUK -->
-  <!-- ========================================== -->
   <div id="loginView" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
       <div class="bg-blue-950 text-white p-7 text-center">
@@ -37,41 +35,31 @@
           <i class="fa-solid fa-scale-balanced text-amber-400 text-2xl"></i>
         </div>
         <h1 class="text-xl font-bold tracking-wide">e-Pelupusan & AP</h1>
-        <p class="text-blue-200 text-xs mt-1">Sistem Laporan Pelupusan Fail Jabatan Kehakiman Syariah Negeri & Mahkamah Syariah Negeri</p>
+        <p class="text-blue-200 text-xs mt-1">Sistem Laporan JKSN & Mahkamah Syariah Negeri</p>
       </div>
-
       <form id="loginForm" class="p-7 space-y-5">
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">E-mel Pengguna</label>
           <div class="relative">
             <i class="fa-solid fa-envelope absolute left-3.5 top-3.5 text-slate-400"></i>
-            <input type="email" id="loginEmail" required placeholder="contoh@jksm.gov.my"
-              class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm" />
+            <input type="email" id="loginEmail" required placeholder="contoh@jksm.gov.my" class="w-full pl-10 pr-4 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm" />
           </div>
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-slate-600 uppercase mb-1.5">Kata Laluan</label>
           <div class="relative">
             <i class="fa-solid fa-lock absolute left-3.5 top-3.5 text-slate-400"></i>
-            <input type="password" id="loginPassword" required placeholder="••••••••"
-              class="w-full pl-10 pr-11 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm" />
-            <button type="button" onclick="togglePassword('loginPassword', 'eyeIcon')"
-              class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700">
+            <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full pl-10 pr-11 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:outline-none text-sm" />
+            <button type="button" onclick="togglePassword('loginPassword', 'eyeIcon')" class="absolute right-3.5 top-3 text-slate-400 hover:text-slate-700">
               <i id="eyeIcon" class="fa-solid fa-eye"></i>
             </button>
           </div>
         </div>
-
         <div class="flex items-center justify-between text-xs">
           <span class="text-slate-500">Akses disahkan melalui pangkalan data</span>
           <button type="button" onclick="openForgotModal()" class="text-blue-800 font-semibold hover:underline">Lupa Kata Laluan?</button>
         </div>
-
-        <button type="submit"
-          class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-lg transition shadow-md">
-          Log Masuk Sistem
-        </button>
+        <button type="submit" class="w-full bg-blue-950 hover:bg-blue-900 text-white font-semibold py-2.5 rounded-lg transition shadow-md">Log Masuk Sistem</button>
       </form>
     </div>
   </div>
@@ -81,8 +69,7 @@
     <div class="bg-white w-full max-w-sm rounded-xl shadow-xl p-6">
       <h3 class="text-lg font-bold text-slate-800 mb-1">Tetapan Semula Kata Laluan</h3>
       <p class="text-xs text-slate-500 mb-4">Masukkan e-mel berdaftar anda untuk menerima kata laluan sementara.</p>
-      <input type="email" id="forgotEmail" placeholder="Masukkan e-mel anda"
-        class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm mb-4 focus:ring-2 focus:ring-blue-900 focus:outline-none" />
+      <input type="email" id="forgotEmail" placeholder="Masukkan e-mel anda" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-lg text-sm mb-4" />
       <div class="flex justify-end gap-2">
         <button onclick="closeForgotModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg">Batal</button>
         <button onclick="submitForgotPassword()" class="px-4 py-2 text-sm bg-blue-950 text-white rounded-lg hover:bg-blue-900">Hantar</button>
@@ -90,11 +77,8 @@
     </div>
   </div>
 
-  <!-- ========================================== -->
   <!-- PAPARAN UTAMA DASHBOARD -->
-  <!-- ========================================== -->
   <div id="appView" class="hidden min-h-screen flex flex-col md:flex-row">
-    <!-- SIDEBAR -->
     <aside class="w-full md:w-64 bg-blue-950 text-white flex flex-col shrink-0">
       <div class="p-5 border-b border-blue-900 flex items-center gap-3">
         <div class="w-10 h-10 bg-amber-500/20 rounded-lg flex items-center justify-center border border-amber-400/30">
@@ -105,26 +89,23 @@
           <p id="roleBadge" class="text-[11px] text-amber-300 font-medium"></p>
         </div>
       </div>
-
       <nav id="sidebarNav" class="flex-1 p-4 space-y-1.5 text-sm"></nav>
-
       <div class="p-4 border-t border-blue-900 bg-blue-950/60">
         <p id="userNameDisplay" class="font-semibold text-sm truncate"></p>
         <p id="userStateDisplay" class="text-xs text-blue-300 truncate mb-3"></p>
-        <button onclick="logout()" class="w-full py-2 px-3 bg-red-600/20 hover:bg-red-600/30 text-red-200 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 transition">
+        <button onclick="logout()" class="w-full py-2 px-3 bg-red-600/20 hover:bg-red-600/30 text-red-200 rounded-lg text-xs font-semibold flex items-center justify-center gap-2">
           <i class="fa-solid fa-right-from-bracket"></i> Log Keluar
         </button>
       </div>
     </aside>
 
-    <!-- KANDUNGAN UTAMA -->
     <main class="flex-1 p-5 md:p-8 overflow-y-auto">
-      <!-- SECTION: ADMIN ANALITIK -->
+      <!-- 1. ADMIN ANALITIK -->
       <section id="sec-analytics" class="hidden space-y-6">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h1 class="text-2xl font-bold text-slate-800">Dashboard Analitik Kebangsaan</h1>
-            <p class="text-sm text-slate-500">Ringkasan Alasan Penghakiman, Pelupusan Fail & Dokumen Pindah ANM</p>
+            <p class="text-sm text-slate-500">Ringkasan AP, Pelupusan Fail, Pindah ANM & Perbelanjaan Rekod</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="filterTahun" onchange="renderAdminDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm">
@@ -133,16 +114,11 @@
               <option value="2026" selected>2026</option>
               <option value="2027">2027</option>
             </select>
-            <select id="filterBulan" onchange="renderAdminDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm">
-              <option value="ALL">Semua Bulan</option>
-            </select>
-            <select id="filterNegeri" onchange="renderAdminDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm max-w-[220px]">
-              <option value="ALL">Semua Negeri</option>
-            </select>
+            <select id="filterBulan" onchange="renderAdminDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm"></select>
+            <select id="filterNegeri" onchange="renderAdminDashboard()" class="px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm max-w-[220px]"></select>
           </div>
         </div>
 
-        <!-- KPI CARDS -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
             <p class="text-xs font-semibold text-slate-500 uppercase">Jumlah Alasan Penghakiman</p>
@@ -157,12 +133,11 @@
             <h3 id="kpiMP" class="text-3xl font-bold text-amber-600 mt-2">0.00</h3>
           </div>
           <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
-            <p class="text-xs font-semibold text-slate-500 uppercase">Jumlah Scan & Jilid ANM</p>
-            <h3 id="kpiANM" class="text-3xl font-bold text-indigo-700 mt-2">0</h3>
+            <p class="text-xs font-semibold text-slate-500 uppercase">Perbelanjaan Unit Rekod (RM)</p>
+            <h3 id="kpiBelanja" class="text-3xl font-bold text-teal-700 mt-2">RM 0.00</h3>
           </div>
         </div>
 
-        <!-- GRAF -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div class="lg:col-span-2 bg-white p-5 rounded-xl border border-slate-200 shadow-xs">
             <h3 class="font-bold text-slate-700 mb-4 text-sm">Perbandingan Pelupusan & AP Mengikut Negeri</h3>
@@ -180,43 +155,26 @@
         </div>
       </section>
 
-      <!-- SECTION: BORANG KEMASUKAN LAPORAN (USER & ADMIN) -->
+      <!-- 2. BORANG LAPORAN UTAMA (AP, PELUPUSAN, ANM) -->
       <section id="sec-entry" class="hidden space-y-6">
         <div class="flex items-center justify-between">
           <div>
-            <h1 id="formTitle" class="text-2xl font-bold text-slate-800">Kemasukan Laporan Bulanan</h1>
-            <p class="text-sm text-slate-500">Lengkapkan maklumat AP, Pelupusan dan Dokumen Pindah ke ANM</p>
+            <h1 id="formTitle" class="text-2xl font-bold text-slate-800">Kemasukan Laporan Utama</h1>
+            <p class="text-sm text-slate-500">Alasan Penghakiman (AP), Pelupusan Fail & Dokumen Pindah ke ANM</p>
           </div>
-          <button type="button" onclick="resetForm()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg">
-            Reset Borang
-          </button>
+          <button type="button" onclick="resetForm()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg">Reset Borang</button>
         </div>
 
         <form id="reportForm" class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-6">
           <input type="hidden" id="editReportId" />
-
-          <!-- MAKLUMAT ASAS -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-5 border-b border-slate-200">
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Negeri / Mahkamah</label>
-              <select id="fNegeri" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50"></select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Bulan Laporan</label>
-              <select id="fBulan" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></select>
-            </div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun</label>
-              <input type="number" id="fTahun" value="2026" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
-            </div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Negeri / Mahkamah</label><select id="fNegeri" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50"></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bulan Laporan</label><select id="fBulan" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tahun</label><input type="number" id="fTahun" value="2026" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
           </div>
 
-          <!-- 1. ALASAN PENGHAKIMAN -->
           <div>
-            <h3 class="text-sm font-bold text-blue-950 uppercase tracking-wide mb-3 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-xs">1</span>
-              Alasan Penghakiman (AP)
-            </h3>
+            <h3 class="text-sm font-bold text-blue-950 uppercase mb-3">1. Alasan Penghakiman (AP)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div><label class="block text-xs text-slate-600 mb-1">AP MRyS</label><input type="number" min="0" id="fApMrys" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
               <div><label class="block text-xs text-slate-600 mb-1">AP MTS</label><input type="number" min="0" id="fApMts" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
@@ -224,12 +182,8 @@
             </div>
           </div>
 
-          <!-- 2. PELUPUSAN -->
           <div class="pt-4 border-t border-slate-200">
-            <h3 class="text-sm font-bold text-emerald-800 uppercase tracking-wide mb-3 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center text-xs">2</span>
-              Pelupusan Fail
-            </h3>
+            <h3 class="text-sm font-bold text-emerald-800 uppercase mb-3">2. Pelupusan Fail</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
               <div><label class="block text-xs text-slate-600 mb-1">Mal</label><input type="number" min="0" id="fMal" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
               <div><label class="block text-xs text-slate-600 mb-1">Jenayah</label><input type="number" min="0" id="fJenayah" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
@@ -245,49 +199,124 @@
             </div>
           </div>
 
-          <!-- 3. DOKUMEN PINDAH KE ANM -->
           <div class="pt-4 border-t border-slate-200">
-            <h3 class="text-sm font-bold text-indigo-800 uppercase tracking-wide mb-3 flex items-center gap-2">
-              <span class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-800 flex items-center justify-center text-xs">3</span>
-              Dokumen Pindah ke ANM
-            </h3>
+            <h3 class="text-sm font-bold text-indigo-800 uppercase mb-3">3. Dokumen Pindah ke ANM</h3>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-              <div>
-                <label class="block text-xs text-slate-600 mb-1">Nama / Jenis Dokumen (Teks Bebas)</label>
-                <input type="text" id="fAnmJenis" placeholder="Cth: Buku Rekod Perkhidmatan / Bahan Terbitan" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs text-slate-600 mb-1">Jumlah Jenis Dokumen (Teks Bebas)</label>
-                <input type="text" id="fAnmJumlah" placeholder="Cth: 51 / 283 unit" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
-              </div>
+              <div><label class="block text-xs text-slate-600 mb-1">Nama / Jenis Dokumen (Teks Bebas)</label><input type="text" id="fAnmJenis" placeholder="Cth: Buku Rekod Perkhidmatan" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
+              <div><label class="block text-xs text-slate-600 mb-1">Jumlah Jenis Dokumen (Teks Bebas)</label><input type="text" id="fAnmJumlah" placeholder="Cth: 51 / 283 unit" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div><label class="block text-xs text-slate-600 mb-1">Penjilidan Mal (Jumlah)</label><input type="number" min="0" id="fJilidMal" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
-              <div><label class="block text-xs text-slate-600 mb-1">Penjilidan Jenayah (Jumlah)</label><input type="number" min="0" id="fJilidJenayah" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
-              <div><label class="block text-xs text-slate-600 mb-1">Scan Dokumen (Jumlah)</label><input type="number" min="0" id="fScan" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
+              <div><label class="block text-xs text-slate-600 mb-1">Penjilidan Mal</label><input type="number" min="0" id="fJilidMal" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
+              <div><label class="block text-xs text-slate-600 mb-1">Penjilidan Jenayah</label><input type="number" min="0" id="fJilidJenayah" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
+              <div><label class="block text-xs text-slate-600 mb-1">Scan Dokumen</label><input type="number" min="0" id="fScan" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
             </div>
           </div>
 
-          <div class="pt-4 flex justify-end gap-3">
-            <button type="submit" id="btnSubmitReport" class="px-6 py-2.5 bg-blue-950 hover:bg-blue-900 text-white font-semibold rounded-lg text-sm shadow-md">
-              <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Laporan
+          <div class="pt-4 flex justify-end">
+            <button type="submit" class="px-6 py-2.5 bg-blue-950 hover:bg-blue-900 text-white font-semibold rounded-lg text-sm shadow-md">
+              <i class="fa-solid fa-floppy-disk mr-1.5"></i> Simpan Laporan Utama
             </button>
           </div>
         </form>
       </section>
 
-      <!-- SECTION: SENARAI REKOD LAPORAN -->
+      <!-- 3. LAPORAN TAMBAHAN (8 ITEM BAHARU) -->
+      <section id="sec-extras" class="hidden space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h1 id="extraFormTitle" class="text-2xl font-bold text-slate-800">Laporan Pengurusan Rekod (8 Item)</h1>
+            <p class="text-sm text-slate-500">Buku Daftar AM 492/AM 10, Keselamatan Bilik Fail, Kesedaran, Perbelanjaan, JKPR & KF/PTBR</p>
+          </div>
+          <button type="button" onclick="resetExtraForm()" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold rounded-lg self-start">Reset Borang</button>
+        </div>
+
+        <form id="extraForm" class="bg-white p-6 rounded-xl border border-slate-200 shadow-xs space-y-5">
+          <input type="hidden" id="editExtraId" />
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Negeri / Mahkamah</label><select id="eNegeri" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-slate-50"></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Bulan Laporan</label><select id="eBulan" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></select></div>
+            <div><label class="block text-xs font-semibold text-slate-600 mb-1">Tahun</label><input type="number" id="eTahun" value="2026" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" /></div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-teal-800 uppercase mb-1">Pilih Jenis Laporan Tambahan</label>
+            <select id="eJenis" onchange="updateExtraFields()" required class="w-full px-3 py-2.5 border-2 border-teal-600 rounded-lg text-sm font-semibold bg-teal-50/40"></select>
+            <p id="eNota" class="text-xs text-amber-700 font-medium mt-1.5 hidden"></p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-100">
+            <div>
+              <label id="lblTarikhItem" class="block text-xs font-semibold text-slate-600 mb-1">Tarikh</label>
+              <input type="date" id="eTarikhItem" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div id="wrapKos" class="hidden">
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kos (RM)</label>
+              <input type="number" step="0.01" min="0" id="eKosRm" value="0" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div id="wrapMedan1">
+              <label id="lblMedan1" class="block text-xs font-semibold text-slate-600 mb-1">Medan 1</label>
+              <input type="text" id="eMedan1" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div id="wrapMedan2">
+              <label id="lblMedan2" class="block text-xs font-semibold text-slate-600 mb-1">Medan 2</label>
+              <input type="text" id="eMedan2" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+            <div id="wrapMedan3" class="hidden md:col-span-2">
+              <label id="lblMedan3" class="block text-xs font-semibold text-slate-600 mb-1">Medan 3</label>
+              <input type="text" id="eMedan3" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm" />
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-6 py-2.5 bg-teal-700 hover:bg-teal-800 text-white font-semibold rounded-lg text-sm shadow-md">
+              <i class="fa-solid fa-plus-circle mr-1.5"></i> Simpan Rekod Tambahan
+            </button>
+          </div>
+        </form>
+
+        <!-- JADUAL REKOD TAMBAHAN -->
+        <div class="bg-white rounded-xl border border-slate-200 shadow-xs p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="filterExtraJenis" onchange="renderExtrasTable()" class="px-3 py-2 border border-slate-300 rounded-lg text-xs font-medium max-w-xs"></select>
+              <span id="extraTotalKosBadge" class="hidden px-3 py-1.5 bg-amber-100 text-amber-900 rounded-lg text-xs font-bold"></span>
+            </div>
+            <button onclick="exportExtrasCSV()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg flex items-center gap-2 self-start">
+              <i class="fa-solid fa-file-csv"></i> Eksport CSV (8 Item)
+            </button>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
+                <tr>
+                  <th class="p-3">Bulan/Tahun</th>
+                  <th class="p-3">Negeri</th>
+                  <th class="p-3">Jenis Laporan</th>
+                  <th class="p-3">Tarikh</th>
+                  <th class="p-3">Butiran (Penemuan / Aktiviti / Nama / Status)</th>
+                  <th class="p-3 text-right">Kos (RM)</th>
+                  <th class="p-3 text-center">Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="extrasTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. SENARAI REKOD UTAMA -->
       <section id="sec-records" class="hidden space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 class="text-2xl font-bold text-slate-800">Senarai Rekod Laporan</h1>
-            <p class="text-sm text-slate-500">Semak, kemaskini atau padam rekod yang telah dihantar</p>
+            <h1 class="text-2xl font-bold text-slate-800">Senarai Rekod Laporan Utama</h1>
+            <p class="text-sm text-slate-500">Semak, kemaskini atau padam rekod AP, Pelupusan & ANM</p>
           </div>
           <button onclick="exportCSV()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg flex items-center gap-2 self-start">
             <i class="fa-solid fa-file-csv"></i> Eksport CSV
           </button>
         </div>
-
         <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
@@ -307,10 +336,9 @@
         </div>
       </section>
 
-      <!-- SECTION: PENGURUSAN PENGGUNA (ADMIN SAHAJA) -->
+      <!-- 5. PENGURUSAN PENGGUNA -->
       <section id="sec-users" class="hidden space-y-6">
         <h1 class="text-2xl font-bold text-slate-800">Pengurusan Pengguna & Akses Negeri</h1>
-
         <form id="userForm" class="bg-white p-5 rounded-xl border border-slate-200 shadow-xs grid grid-cols-1 md:grid-cols-3 gap-4">
           <input type="text" id="uNama" required placeholder="Nama Penuh Pegawai" class="px-3 py-2 border border-slate-300 rounded-lg text-sm" />
           <input type="email" id="uEmail" required placeholder="E-mel Log Masuk" class="px-3 py-2 border border-slate-300 rounded-lg text-sm" />
@@ -320,21 +348,12 @@
             <option value="Admin">Admin</option>
           </select>
           <select id="uNegeri" class="px-3 py-2 border border-slate-300 rounded-lg text-sm"></select>
-          <button type="submit" class="bg-blue-950 hover:bg-blue-900 text-white font-semibold rounded-lg text-sm py-2">
-            + Daftar Pengguna
-          </button>
+          <button type="submit" class="bg-blue-950 hover:bg-blue-900 text-white font-semibold rounded-lg text-sm py-2">+ Daftar Pengguna</button>
         </form>
-
         <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-x-auto">
           <table class="w-full text-left text-xs">
             <thead class="bg-slate-100 text-slate-600 uppercase border-b border-slate-200">
-              <tr>
-                <th class="p-3">Nama</th>
-                <th class="p-3">E-mel</th>
-                <th class="p-3">Peranan</th>
-                <th class="p-3">Negeri Ditetapkan</th>
-                <th class="p-3 text-center">Tindakan</th>
-              </tr>
+              <tr><th class="p-3">Nama</th><th class="p-3">E-mel</th><th class="p-3">Peranan</th><th class="p-3">Negeri</th><th class="p-3 text-center">Tindakan</th></tr>
             </thead>
             <tbody id="usersTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
@@ -344,70 +363,98 @@
   </div>
 
   <script>
-    // ========================================================
-    // KONFIGURASI: TAMPAL WEB APP URL GOOGLE APPS SCRIPT DI SINI
-    // ========================================================
     const GAS_URL = "https://script.google.com/macros/s/AKfycbzCOyF81WtQT6w4Dp8kJX5ZBZ0pwmgEk7kGlsPwaIFUdFARGxQ--qp0j_D82XCczOUYJw/exec";
 
     const SENARAI_NEGERI = [
-      "Jabatan Kehakiman Syariah Negeri Terengganu",
-      "Jabatan Kehakiman Syariah Negeri Pahang",
-      "Jabatan Kehakiman Syariah Negeri Kedah",
-      "Jabatan Kehakiman Syariah Negeri Sarawak",
-      "Jabatan Kehakiman Syariah Negeri Kelantan",
-      "Mahkamah Syariah Negeri Melaka",
-      "Jabatan Kehakiman Syariah Negeri Selangor",
-      "Jabatan Kehakiman Syariah Negeri Johor",
-      "Mahkamah Syariah Wilayah Persekutuan",
-      "Jabatan Kehakiman Syariah Negeri Pulau Pinang",
-      "Jabatan Kehakiman Syariah Negeri Sabah",
-      "Jabatan Kehakiman Syariah Negeri Perak",
-      "Jabatan Kehakiman Syariah Negeri Perlis",
-      "Jabatan Kehakiman Syariah Negeri Sembilan"
+      "Jabatan Kehakiman Syariah Negeri Terengganu", "Jabatan Kehakiman Syariah Negeri Pahang",
+      "Jabatan Kehakiman Syariah Negeri Kedah", "Jabatan Kehakiman Syariah Negeri Sarawak",
+      "Jabatan Kehakiman Syariah Negeri Kelantan", "Mahkamah Syariah Negeri Melaka",
+      "Jabatan Kehakiman Syariah Negeri Selangor", "Jabatan Kehakiman Syariah Negeri Johor",
+      "Mahkamah Syariah Wilayah Persekutuan", "Jabatan Kehakiman Syariah Negeri Pulau Pinang",
+      "Jabatan Kehakiman Syariah Negeri Sabah", "Jabatan Kehakiman Syariah Negeri Perak",
+      "Jabatan Kehakiman Syariah Negeri Perlis", "Jabatan Kehakiman Syariah Negeri Sembilan"
     ];
 
-    const SENARAI_BULAN = [
-      "Januari", "Februari", "Mac", "April", "Mei", "Jun",
-      "Julai", "Ogos", "September", "Oktober", "November", "Disember"
-    ];
+    const SENARAI_BULAN = ["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"];
 
-    let currentUser = null;
-    let allReports = [];
-    let allUsers = [];
+    const KONFIG_TAMBAHAN = {
+      "AM492": {
+        tajuk: "1. Pengurusan Buku Daftar Rahsia Rasmi AM 492 / AM 492A / AM 492B",
+        tarikh: "Tarikh Semakan", m1: "Penemuan", m2: "Tindakan", m3: null, kos: false, nota: ""
+      },
+      "AM10": {
+        tajuk: "2. Buku Daftar AM 10 Pindaan 3/80 (Surat Menyurat Fizikal/Sistem)",
+        tarikh: "Tarikh Semakan", m1: "Penemuan", m2: "Tindakan", m3: null, kos: false, nota: ""
+      },
+      "KESELAMATAN": {
+        tajuk: "3. Keselamatan Bilik Fail dan Bilik Rekod",
+        tarikh: "Tarikh Semakan", m1: "Lokasi (Cth: Bilik Fail MRS Sepang)", m2: "Penemuan (Cth: Kebocoran Lantai)", m3: "Tindakan", kos: false, nota: ""
+      },
+      "KESEDARAN": {
+        tajuk: "4. Program Kesedaran Pengurusan Rekod",
+        tarikh: "Tarikh", m1: "Aktiviti (Cth: Emel poster / Cakna Rekod)", m2: null, m3: null, kos: false, nota: ""
+      },
+      "PERBELANJAAN": {
+        tajuk: "5. Perbelanjaan Seksyen / Unit Rekod",
+        tarikh: "Tarikh", m1: "Aktiviti (Cth: Penjilidan / Mesyuarat JKPR)", m2: null, m3: null, kos: true, nota: ""
+      },
+      "JKPR": {
+        tajuk: "6. Pelantikan Ahli Mesyuarat JKPR",
+        tarikh: "Tarikh Pelantikan", m1: "Nama Ahli Mesyuarat", m2: "Jawatan (Cth: Pengerusi / PRJ / Ahli)", m3: null, kos: false, nota: ""
+      },
+      "PENGELAS": {
+        tajuk: "7. Pelantikan Pegawai Pengelas / Pendaftar Rahsia / Pendaftar Kecil Rahsia",
+        tarikh: "Tarikh Pelantikan", m1: "Nama", m2: "Jawatan (Pegawai Pengelas / Pendaftar Rahsia)", m3: null, kos: false,
+        nota: "* Nota: Jika tiada perubahan / penambahan ahli baru, tulis 'TIADA PERUBAHAN' pada ruangan Nama."
+      },
+      "KF_PTBR": {
+        tajuk: "8. Penyediaan Klasifikasi Fail (KF) & Pelan Tindakan Bencana Rekod (PTBR)",
+        tarikh: "Tarikh", m1: "Status", m2: "Catatan", m3: null, kos: false,
+        nota: "* Nota: Jika telah selesai, tulis 'TIDAK BERKAITAN' pada ruangan Status."
+      }
+    };
+
+    let currentUser = null, allReports = [], allExtras = [], allUsers = [];
     let charts = { bar: null, pie: null, line: null };
 
-    // ========================================================
-    // INISIALISASI DROPDOWN
-    // ========================================================
     function initDropdowns() {
-      const negeriOpts = SENARAI_NEGERI.map(n => `<option value="${n}">${n}</option>`).join('');
-      document.getElementById('fNegeri').innerHTML = negeriOpts;
-      document.getElementById('uNegeri').innerHTML = negeriOpts;
-      document.getElementById('filterNegeri').innerHTML = `<option value="ALL">Semua Negeri</option>` + negeriOpts;
+      const nOpts = SENARAI_NEGERI.map(n => `<option value="${n}">${n}</option>`).join('');
+      ['fNegeri', 'eNegeri', 'uNegeri'].forEach(id => document.getElementById(id).innerHTML = nOpts);
+      document.getElementById('filterNegeri').innerHTML = `<option value="ALL">Semua Negeri</option>` + nOpts;
 
-      const bulanOpts = SENARAI_BULAN.map(b => `<option value="${b}">${b}</option>`).join('');
-      document.getElementById('fBulan').innerHTML = bulanOpts;
-      document.getElementById('filterBulan').innerHTML = `<option value="ALL">Semua Bulan</option>` + bulanOpts;
+      const bOpts = SENARAI_BULAN.map(b => `<option value="${b}">${b}</option>`).join('');
+      ['fBulan', 'eBulan'].forEach(id => document.getElementById(id).innerHTML = bOpts);
+      document.getElementById('filterBulan').innerHTML = `<option value="ALL">Semua Bulan</option>` + bOpts;
+
+      const eOpts = Object.entries(KONFIG_TAMBAHAN).map(([k, v]) => `<option value="${k}">${v.tajuk}</option>`).join('');
+      document.getElementById('eJenis').innerHTML = eOpts;
+      document.getElementById('filterExtraJenis').innerHTML = `<option value="ALL">Semua 8 Jenis Laporan</option>` + eOpts;
+      updateExtraFields();
     }
 
-    // ========================================================
-    // HELPER API & UI
-    // ========================================================
+    function updateExtraFields() {
+      const cfg = KONFIG_TAMBAHAN[document.getElementById('eJenis').value];
+      document.getElementById('lblTarikhItem').textContent = cfg.tarikh;
+      document.getElementById('lblMedan1').textContent = cfg.m1;
+      document.getElementById('wrapMedan2').classList.toggle('hidden', !cfg.m2);
+      if (cfg.m2) document.getElementById('lblMedan2').textContent = cfg.m2;
+      document.getElementById('wrapMedan3').classList.toggle('hidden', !cfg.m3);
+      if (cfg.m3) document.getElementById('lblMedan3').textContent = cfg.m3;
+      document.getElementById('wrapKos').classList.toggle('hidden', !cfg.kos);
+      const notaEl = document.getElementById('eNota');
+      notaEl.textContent = cfg.nota;
+      notaEl.classList.toggle('hidden', !cfg.nota);
+    }
+
     async function callAPI(payload, loadingMsg = "Memproses data...") {
       showLoading(true, loadingMsg);
       try {
-        const res = await fetch(GAS_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
+        const res = await fetch(GAS_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
         return await res.json();
       } catch (err) {
         showToast("Gagal menyambung ke pelayan Google Sheets.", true);
         return { status: 'error' };
-      } finally {
-        showLoading(false);
-      }
+      } finally { showLoading(false); }
     }
 
     function showLoading(show, text = "Memproses...") {
@@ -424,15 +471,9 @@
     }
 
     function togglePassword(inputId, iconId) {
-      const inp = document.getElementById(inputId);
-      const ic = document.getElementById(iconId);
-      if (inp.type === 'password') {
-        inp.type = 'text';
-        ic.classList.replace('fa-eye', 'fa-eye-slash');
-      } else {
-        inp.type = 'password';
-        ic.classList.replace('fa-eye-slash', 'fa-eye');
-      }
+      const inp = document.getElementById(inputId), ic = document.getElementById(iconId);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      ic.classList.toggle('fa-eye'); ic.classList.toggle('fa-eye-slash');
     }
 
     function openForgotModal() { document.getElementById('forgotModal').classList.remove('hidden'); }
@@ -442,40 +483,29 @@
       const email = document.getElementById('forgotEmail').value.trim();
       if (!email) return showToast("Sila masukkan e-mel anda.", true);
       const res = await callAPI({ action: 'forgotPassword', email }, "Menghantar tetapan semula...");
-      if (res.status === 'success') {
-        showToast(res.message);
-        closeForgotModal();
-      } else {
-        showToast(res.message || "Gagal memproses permintaan.", true);
-      }
+      showToast(res.message || "Gagal.", res.status !== 'success');
+      if (res.status === 'success') closeForgotModal();
     }
 
-    // ========================================================
-    // AUTENTIKASI & NAVIGASI
-    // ========================================================
     document.getElementById('loginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const email = document.getElementById('loginEmail').value.trim();
-      const password = document.getElementById('loginPassword').value.trim();
-      const res = await callAPI({ action: 'login', email, password }, "Mengesahkan akaun...");
+      const res = await callAPI({
+        action: 'login',
+        email: document.getElementById('loginEmail').value.trim(),
+        password: document.getElementById('loginPassword').value.trim()
+      }, "Mengesahkan akaun...");
       if (res.status === 'success') {
         currentUser = res.user;
         sessionStorage.setItem('epelupusan_user', JSON.stringify(currentUser));
         initApp();
-      } else {
-        showToast(res.message || "Log masuk gagal.", true);
-      }
+      } else showToast(res.message || "Log masuk gagal.", true);
     });
 
-    function logout() {
-      sessionStorage.removeItem('epelupusan_user');
-      location.reload();
-    }
+    function logout() { sessionStorage.removeItem('epelupusan_user'); location.reload(); }
 
     async function initApp() {
       document.getElementById('loginView').classList.add('hidden');
       document.getElementById('appView').classList.remove('hidden');
-
       document.getElementById('userNameDisplay').textContent = currentUser.nama;
       document.getElementById('userStateDisplay').textContent = currentUser.negeri;
       document.getElementById('roleBadge').textContent = currentUser.peranan === 'Admin' ? 'Pentadbir Utama' : 'Pegawai Negeri';
@@ -484,153 +514,193 @@
       if (currentUser.peranan === 'Admin') {
         nav.innerHTML = `
           <button onclick="showSection('analytics')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-chart-pie w-4"></i> Dashboard Analitik</button>
-          <button onclick="showSection('entry')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-file-circle-plus w-4"></i> Kemasukan Laporan</button>
-          <button onclick="showSection('records')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-table-list w-4"></i> Senarai Rekod</button>
+          <button onclick="showSection('entry')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-file-circle-plus w-4"></i> Laporan Utama (AP/ANM)</button>
+          <button onclick="showSection('extras')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-folder-plus w-4 text-teal-300"></i> Laporan Tambahan (8 Item)</button>
+          <button onclick="showSection('records')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-table-list w-4"></i> Senarai Rekod Utama</button>
           <button onclick="showSection('users')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-users-gear w-4"></i> Pengurusan Pengguna</button>
         `;
       } else {
         nav.innerHTML = `
-          <button onclick="showSection('entry')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-file-circle-plus w-4"></i> Kemasukan Laporan</button>
-          <button onclick="showSection('records')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-table-list w-4"></i> Rekod Negeri Saya</button>
+          <button onclick="showSection('entry')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-file-circle-plus w-4"></i> Laporan Utama (AP/ANM)</button>
+          <button onclick="showSection('extras')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-folder-plus w-4 text-teal-300"></i> Laporan Tambahan (8 Item)</button>
+          <button onclick="showSection('records')" class="w-full text-left px-3 py-2.5 rounded-lg hover:bg-blue-900 flex items-center gap-3"><i class="fa-solid fa-table-list w-4"></i> Rekod Utama Saya</button>
         `;
-        // Kunci pilihan negeri untuk User biasa
-        const fNeg = document.getElementById('fNegeri');
-        fNeg.value = currentUser.negeri;
-        fNeg.disabled = true;
+        ['fNegeri', 'eNegeri'].forEach(id => {
+          const el = document.getElementById(id);
+          el.value = currentUser.negeri;
+          el.disabled = true;
+        });
       }
-
       await refreshData();
       showSection(currentUser.peranan === 'Admin' ? 'analytics' : 'entry');
     }
 
     function showSection(sec) {
-      ['analytics', 'entry', 'records', 'users'].forEach(s => {
-        document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec);
-      });
+      ['analytics', 'entry', 'extras', 'records', 'users'].forEach(s => document.getElementById('sec-' + s).classList.toggle('hidden', s !== sec));
     }
 
     async function refreshData() {
-      const res = await callAPI({
-        action: 'getData',
-        peranan: currentUser.peranan,
-        negeri: currentUser.negeri
-      }, "Memuat turun data terkini...");
-
+      const res = await callAPI({ action: 'getData', peranan: currentUser.peranan, negeri: currentUser.negeri }, "Memuat turun data...");
       if (res.status === 'success') {
         allReports = res.reports || [];
+        allExtras = res.extras || [];
         allUsers = res.users || [];
         renderRecordsTable();
-        if (currentUser.peranan === 'Admin') {
-          renderAdminDashboard();
-          renderUsersTable();
-        }
+        renderExtrasTable();
+        if (currentUser.peranan === 'Admin') { renderAdminDashboard(); renderUsersTable(); }
       }
     }
 
-    // ========================================================
-    // BORANG LAPORAN (SIMPAN / KEMASKINI / PADAM)
-    // ========================================================
+    // LAPORAN UTAMA
     document.getElementById('reportForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const editId = document.getElementById('editReportId').value;
       const data = {
         id: editId,
         negeri: currentUser.peranan === 'Admin' ? document.getElementById('fNegeri').value : currentUser.negeri,
-        bulan: document.getElementById('fBulan').value,
-        tahun: document.getElementById('fTahun').value,
-        ap_mrys: document.getElementById('fApMrys').value,
-        ap_mts: document.getElementById('fApMts').value,
-        ap_mrs: document.getElementById('fApMrs').value,
-        mal: document.getElementById('fMal').value,
-        jenayah: document.getElementById('fJenayah').value,
-        sulh: document.getElementById('fSulh').value,
-        bsk: document.getElementById('fBsk').value,
-        pentadbiran: document.getElementById('fPentadbiran').value,
-        am: document.getElementById('fAm').value,
-        kewangan: document.getElementById('fKewangan').value,
-        jumlah_mp: document.getElementById('fJumlahMp').value,
-        anm_jenis: document.getElementById('fAnmJenis').value,
-        anm_jumlah: document.getElementById('fAnmJumlah').value,
-        anm_jilid_mal: document.getElementById('fJilidMal').value,
-        anm_jilid_jenayah: document.getElementById('fJilidJenayah').value,
-        anm_scan: document.getElementById('fScan').value,
+        bulan: document.getElementById('fBulan').value, tahun: document.getElementById('fTahun').value,
+        ap_mrys: document.getElementById('fApMrys').value, ap_mts: document.getElementById('fApMts').value, ap_mrs: document.getElementById('fApMrs').value,
+        mal: document.getElementById('fMal').value, jenayah: document.getElementById('fJenayah').value, sulh: document.getElementById('fSulh').value,
+        bsk: document.getElementById('fBsk').value, pentadbiran: document.getElementById('fPentadbiran').value, am: document.getElementById('fAm').value,
+        kewangan: document.getElementById('fKewangan').value, jumlah_mp: document.getElementById('fJumlahMp').value,
+        anm_jenis: document.getElementById('fAnmJenis').value, anm_jumlah: document.getElementById('fAnmJumlah').value,
+        anm_jilid_mal: document.getElementById('fJilidMal').value, anm_jilid_jenayah: document.getElementById('fJilidJenayah').value, anm_scan: document.getElementById('fScan').value,
         dikemaskiniOleh: currentUser.nama
       };
-
-      const action = editId ? 'updateReport' : 'saveReport';
-      const res = await callAPI({ action, data }, "Menyimpan laporan...");
-      if (res.status === 'success') {
-        showToast(res.message);
-        resetForm();
-        await refreshData();
-        showSection('records');
-      } else {
-        showToast(res.message || "Gagal menyimpan.", true);
-      }
+      const res = await callAPI({ action: editId ? 'updateReport' : 'saveReport', data }, "Menyimpan...");
+      if (res.status === 'success') { showToast(res.message); resetForm(); await refreshData(); showSection('records'); }
+      else showToast(res.message || "Gagal menyimpan.", true);
     });
 
     function editReport(id) {
-      const r = allReports.find(x => x.id === id);
-      if (!r) return;
+      const r = allReports.find(x => x.id === id); if (!r) return;
       document.getElementById('editReportId').value = r.id;
-      document.getElementById('formTitle').textContent = "Kemaskini Laporan (" + r.bulan + " " + r.tahun + ")";
-      document.getElementById('fNegeri').value = r.negeri;
-      document.getElementById('fBulan').value = r.bulan;
-      document.getElementById('fTahun').value = r.tahun;
-      document.getElementById('fApMrys').value = r.ap_mrys;
-      document.getElementById('fApMts').value = r.ap_mts;
-      document.getElementById('fApMrs').value = r.ap_mrs;
-      document.getElementById('fMal').value = r.mal;
-      document.getElementById('fJenayah').value = r.jenayah;
-      document.getElementById('fSulh').value = r.sulh;
-      document.getElementById('fBsk').value = r.bsk;
-      document.getElementById('fPentadbiran').value = r.pentadbiran;
-      document.getElementById('fAm').value = r.am;
-      document.getElementById('fKewangan').value = r.kewangan;
-      document.getElementById('fJumlahMp').value = r.jumlah_mp;
-      document.getElementById('fAnmJenis').value = r.anm_jenis;
-      document.getElementById('fAnmJumlah').value = r.anm_jumlah;
-      document.getElementById('fJilidMal').value = r.anm_jilid_mal;
-      document.getElementById('fJilidJenayah').value = r.anm_jilid_jenayah;
-      document.getElementById('fScan').value = r.anm_scan;
+      document.getElementById('formTitle').textContent = `Kemaskini Laporan (${r.bulan} ${r.tahun})`;
+      document.getElementById('fNegeri').value = r.negeri; document.getElementById('fBulan').value = r.bulan; document.getElementById('fTahun').value = r.tahun;
+      document.getElementById('fApMrys').value = r.ap_mrys; document.getElementById('fApMts').value = r.ap_mts; document.getElementById('fApMrs').value = r.ap_mrs;
+      document.getElementById('fMal').value = r.mal; document.getElementById('fJenayah').value = r.jenayah; document.getElementById('fSulh').value = r.sulh;
+      document.getElementById('fBsk').value = r.bsk; document.getElementById('fPentadbiran').value = r.pentadbiran; document.getElementById('fAm').value = r.am;
+      document.getElementById('fKewangan').value = r.kewangan; document.getElementById('fJumlahMp').value = r.jumlah_mp;
+      document.getElementById('fAnmJenis').value = r.anm_jenis; document.getElementById('fAnmJumlah').value = r.anm_jumlah;
+      document.getElementById('fJilidMal').value = r.anm_jilid_mal; document.getElementById('fJilidJenayah').value = r.anm_jilid_jenayah; document.getElementById('fScan').value = r.anm_scan;
       showSection('entry');
     }
 
     async function deleteReport(id) {
-      if (!confirm("Anda pasti mahu memadam rekod ini?")) return;
-      const res = await callAPI({ action: 'deleteReport', id }, "Memadam rekod...");
-      if (res.status === 'success') {
-        showToast(res.message);
-        await refreshData();
-      }
+      if (!confirm("Padam rekod ini?")) return;
+      const res = await callAPI({ action: 'deleteReport', id }, "Memadam...");
+      if (res.status === 'success') { showToast(res.message); await refreshData(); }
     }
 
     function resetForm() {
       document.getElementById('reportForm').reset();
       document.getElementById('editReportId').value = '';
-      document.getElementById('formTitle').textContent = "Kemasukan Laporan Bulanan";
-      if (currentUser && currentUser.peranan !== 'Admin') {
-        document.getElementById('fNegeri').value = currentUser.negeri;
-      }
+      document.getElementById('formTitle').textContent = "Kemasukan Laporan Utama";
+      if (currentUser && currentUser.peranan !== 'Admin') document.getElementById('fNegeri').value = currentUser.negeri;
     }
 
-    // ========================================================
-    // JADUAL REKOD & EKSPORT CSV
-    // ========================================================
-    function renderRecordsTable() {
-      const tbody = document.getElementById('recordsTableBody');
-      if (!allReports.length) {
-        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Tiada rekod laporan dijumpai.</td></tr>`;
+    // LAPORAN TAMBAHAN (8 ITEM)
+    document.getElementById('extraForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editExtraId').value;
+      const data = {
+        id: editId,
+        negeri: currentUser.peranan === 'Admin' ? document.getElementById('eNegeri').value : currentUser.negeri,
+        bulan: document.getElementById('eBulan').value, tahun: document.getElementById('eTahun').value,
+        jenis: document.getElementById('eJenis').value,
+        tarikhItem: document.getElementById('eTarikhItem').value,
+        medan1: document.getElementById('eMedan1').value.trim(),
+        medan2: document.getElementById('eMedan2').value.trim(),
+        medan3: document.getElementById('eMedan3').value.trim(),
+        kosRm: document.getElementById('eKosRm').value || 0,
+        dikemaskiniOleh: currentUser.nama
+      };
+      const res = await callAPI({ action: editId ? 'updateExtra' : 'saveExtra', data }, "Menyimpan rekod tambahan...");
+      if (res.status === 'success') { showToast(res.message); resetExtraForm(); await refreshData(); }
+      else showToast(res.message || "Gagal menyimpan.", true);
+    });
+
+    function editExtra(id) {
+      const t = allExtras.find(x => x.id === id); if (!t) return;
+      document.getElementById('editExtraId').value = t.id;
+      document.getElementById('extraFormTitle').textContent = "Kemaskini Rekod Tambahan";
+      document.getElementById('eNegeri').value = t.negeri; document.getElementById('eBulan').value = t.bulan; document.getElementById('eTahun').value = t.tahun;
+      document.getElementById('eJenis').value = t.jenis; updateExtraFields();
+      document.getElementById('eTarikhItem').value = t.tarikhItem;
+      document.getElementById('eMedan1').value = t.medan1; document.getElementById('eMedan2').value = t.medan2;
+      document.getElementById('eMedan3').value = t.medan3; document.getElementById('eKosRm').value = t.kosRm;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    async function deleteExtra(id) {
+      if (!confirm("Padam rekod tambahan ini?")) return;
+      const res = await callAPI({ action: 'deleteExtra', id }, "Memadam...");
+      if (res.status === 'success') { showToast(res.message); await refreshData(); }
+    }
+
+    function resetExtraForm() {
+      document.getElementById('extraForm').reset();
+      document.getElementById('editExtraId').value = '';
+      document.getElementById('extraFormTitle').textContent = "Laporan Pengurusan Rekod (8 Item)";
+      if (currentUser && currentUser.peranan !== 'Admin') document.getElementById('eNegeri').value = currentUser.negeri;
+      updateExtraFields();
+    }
+
+    function renderExtrasTable() {
+      const fJenis = document.getElementById('filterExtraJenis').value;
+      const list = allExtras.filter(x => fJenis === 'ALL' || x.jenis === fJenis);
+      const tbody = document.getElementById('extrasTableBody');
+
+      const totalKos = list.filter(x => x.jenis === 'PERBELANJAAN').reduce((s, x) => s + Number(x.kosRm || 0), 0);
+      const badge = document.getElementById('extraTotalKosBadge');
+      if (totalKos > 0 || fJenis === 'PERBELANJAAN') {
+        badge.textContent = `Jumlah Perbelanjaan: RM ${totalKos.toLocaleString('ms-MY', { minimumFractionDigits: 2 })}`;
+        badge.classList.remove('hidden');
+      } else badge.classList.add('hidden');
+
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">Tiada rekod laporan tambahan.</td></tr>`;
         return;
       }
+      tbody.innerHTML = list.map(t => {
+        const cfg = KONFIG_TAMBAHAN[t.jenis] || { tajuk: t.jenis };
+        const butiran = [t.medan1, t.medan2, t.medan3].filter(Boolean).join(' | ');
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-3 font-medium">${t.bulan} ${t.tahun}</td>
+            <td class="p-3">${t.negeri}</td>
+            <td class="p-3 font-semibold text-teal-800">${cfg.tajuk}</td>
+            <td class="p-3">${t.tarikhItem || '-'}</td>
+            <td class="p-3">${butiran || '-'}</td>
+            <td class="p-3 text-right font-semibold">${t.jenis === 'PERBELANJAAN' ? Number(t.kosRm).toFixed(2) : '-'}</td>
+            <td class="p-3 text-center space-x-2">
+              <button onclick="editExtra('${t.id}')" class="text-blue-700 hover:underline font-semibold">Edit</button>
+              <button onclick="deleteExtra('${t.id}')" class="text-red-600 hover:underline font-semibold">Padam</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function exportExtrasCSV() {
+      if (!allExtras.length) return showToast("Tiada data tambahan untuk dieksport.", true);
+      const headers = ["Bulan","Tahun","Negeri","JenisLaporan","Tarikh","Medan1","Medan2","Medan3","KosRM"];
+      const rows = allExtras.map(t => [t.bulan, t.tahun, `"${t.negeri}"`, `"${(KONFIG_TAMBAHAN[t.jenis]?.tajuk || t.jenis)}"`, t.tarikhItem, `"${t.medan1}"`, `"${t.medan2}"`, `"${t.medan3}"`, t.kosRm].join(','));
+      const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Laporan_Tambahan_8Item_${new Date().toISOString().slice(0,10)}.csv`; a.click();
+    }
+
+    // JADUAL UTAMA & ANALITIK
+    function renderRecordsTable() {
+      const tbody = document.getElementById('recordsTableBody');
+      if (!allReports.length) { tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400">Tiada rekod laporan.</td></tr>`; return; }
       tbody.innerHTML = allReports.map(r => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3 font-medium">${r.bulan} ${r.tahun}</td>
-          <td class="p-3">${r.negeri}</td>
+          <td class="p-3 font-medium">${r.bulan} ${r.tahun}</td><td class="p-3">${r.negeri}</td>
           <td class="p-3 text-right font-semibold text-blue-900">${r.jumlah_ap}</td>
           <td class="p-3 text-right font-semibold text-emerald-700">${r.jumlah_pelupusan}</td>
           <td class="p-3 text-right">${Number(r.jumlah_mp).toFixed(2)}</td>
-          <td class="p-3 max-w-[180px] truncate" title="${r.anm_jenis}">${r.anm_jenis || '-'} (${r.anm_jumlah || '0'})</td>
+          <td class="p-3 max-w-[180px] truncate">${r.anm_jenis || '-'} (${r.anm_jumlah || '0'})</td>
           <td class="p-3 text-right">${r.anm_scan}</td>
           <td class="p-3 text-center space-x-2">
             <button onclick="editReport('${r.id}')" class="text-blue-700 hover:underline font-semibold">Edit</button>
@@ -641,161 +711,85 @@
     }
 
     function exportCSV() {
-      if (!allReports.length) return showToast("Tiada data untuk dieksport.", true);
+      if (!allReports.length) return showToast("Tiada data.", true);
       const headers = ["Bulan","Tahun","Negeri","AP_MRyS","AP_MTS","AP_MRS","Jumlah_AP","Mal","Jenayah","Sulh","BSK","Pentadbiran","AM","Kewangan","Jumlah_Pelupusan","Jumlah_MP","ANM_Jenis","ANM_Jumlah","Jilid_Mal","Jilid_Jenayah","Scan"];
-      const rows = allReports.map(r => [
-        r.bulan, r.tahun, `"${r.negeri}"`, r.ap_mrys, r.ap_mts, r.ap_mrs, r.jumlah_ap,
-        r.mal, r.jenayah, r.sulh, r.bsk, r.pentadbiran, r.am, r.kewangan, r.jumlah_pelupusan, r.jumlah_mp,
-        `"${r.anm_jenis}"`, `"${r.anm_jumlah}"`, r.anm_jilid_mal, r.anm_jilid_jenayah, r.anm_scan
-      ].join(','));
+      const rows = allReports.map(r => [r.bulan,r.tahun,`"${r.negeri}"`,r.ap_mrys,r.ap_mts,r.ap_mrs,r.jumlah_ap,r.mal,r.jenayah,r.sulh,r.bsk,r.pentadbiran,r.am,r.kewangan,r.jumlah_pelupusan,r.jumlah_mp,`"${r.anm_jenis}"`,`"${r.anm_jumlah}"`,r.anm_jilid_mal,r.anm_jilid_jenayah,r.anm_scan].join(','));
       const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Laporan_ePelupusan_${new Date().toISOString().slice(0,10)}.csv`;
-      link.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Laporan_Utama_${new Date().toISOString().slice(0,10)}.csv`; a.click();
     }
 
-    // ========================================================
-    // DASHBOARD ANALITIK ADMIN (CARTA BAR, PAI & GARIS)
-    // ========================================================
     function renderAdminDashboard() {
-      const fTahun = document.getElementById('filterTahun').value;
-      const fBulan = document.getElementById('filterBulan').value;
-      const fNegeri = document.getElementById('filterNegeri').value;
+      const fT = document.getElementById('filterTahun').value, fB = document.getElementById('filterBulan').value, fN = document.getElementById('filterNegeri').value;
+      const filtered = allReports.filter(r => (fT === 'ALL' || String(r.tahun) === fT) && (fB === 'ALL' || r.bulan === fB) && (fN === 'ALL' || r.negeri === fN));
+      const filteredBelanja = allExtras.filter(x => x.jenis === 'PERBELANJAAN' && (fT === 'ALL' || String(x.tahun) === fT) && (fB === 'ALL' || x.bulan === fB) && (fN === 'ALL' || x.negeri === fN));
 
-      const filtered = allReports.filter(r =>
-        (fTahun === 'ALL' || String(r.tahun) === fTahun) &&
-        (fBulan === 'ALL' || r.bulan === fBulan) &&
-        (fNegeri === 'ALL' || r.negeri === fNegeri)
-      );
+      document.getElementById('kpiAP').textContent = filtered.reduce((s, r) => s + r.jumlah_ap, 0).toLocaleString();
+      document.getElementById('kpiPelupusan').textContent = filtered.reduce((s, r) => s + r.jumlah_pelupusan, 0).toLocaleString();
+      document.getElementById('kpiMP').textContent = filtered.reduce((s, r) => s + r.jumlah_mp, 0).toFixed(2);
+      document.getElementById('kpiBelanja').textContent = 'RM ' + filteredBelanja.reduce((s, x) => s + Number(x.kosRm || 0), 0).toLocaleString('ms-MY', { minimumFractionDigits: 2 });
 
-      const totAP = filtered.reduce((s, r) => s + r.jumlah_ap, 0);
-      const totPel = filtered.reduce((s, r) => s + r.jumlah_pelupusan, 0);
-      const totMP = filtered.reduce((s, r) => s + r.jumlah_mp, 0);
-      const totANM = filtered.reduce((s, r) => s + r.anm_scan + r.anm_jilid_mal + r.anm_jilid_jenayah, 0);
-
-      document.getElementById('kpiAP').textContent = totAP.toLocaleString();
-      document.getElementById('kpiPelupusan').textContent = totPel.toLocaleString();
-      document.getElementById('kpiMP').textContent = totMP.toFixed(2);
-      document.getElementById('kpiANM').textContent = totANM.toLocaleString();
-
-      // 1. Bar Chart mengikut Negeri
       const byState = {};
       filtered.forEach(r => {
-        const short = r.negeri.replace('Jabatan Kehakiman Syariah Negeri ', '').replace('Mahkamah Syariah Negeri ', '').replace('Mahkamah Syariah ', '');
+        const short = r.negeri.replace('Jabatan Kehakiman Syariah Negeri ','').replace('Mahkamah Syariah Negeri ','').replace('Mahkamah Syariah ','');
         if (!byState[short]) byState[short] = { ap: 0, pel: 0 };
-        byState[short].ap += r.jumlah_ap;
-        byState[short].pel += r.jumlah_pelupusan;
+        byState[short].ap += r.jumlah_ap; byState[short].pel += r.jumlah_pelupusan;
       });
       if (charts.bar) charts.bar.destroy();
       charts.bar = new Chart(document.getElementById('barChart'), {
-        type: 'bar',
-        data: {
-          labels: Object.keys(byState),
-          datasets: [
-            { label: 'Pelupusan Fail', data: Object.values(byState).map(x => x.pel), backgroundColor: '#059669' },
-            { label: 'Alasan Penghakiman', data: Object.values(byState).map(x => x.ap), backgroundColor: '#1e3a8a' }
-          ]
-        },
+        type: 'bar', data: { labels: Object.keys(byState), datasets: [{ label: 'Pelupusan', data: Object.values(byState).map(x => x.pel), backgroundColor: '#059669' }, { label: 'AP', data: Object.values(byState).map(x => x.ap), backgroundColor: '#1e3a8a' }] },
         options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
       });
 
-      // 2. Pie Chart Pecahan Pelupusan
-      const cat = {
-        Mal: filtered.reduce((s, r) => s + r.mal, 0),
-        Jenayah: filtered.reduce((s, r) => s + r.jenayah, 0),
-        Sulh: filtered.reduce((s, r) => s + r.sulh, 0),
-        BSK: filtered.reduce((s, r) => s + r.bsk, 0),
-        Pentadbiran: filtered.reduce((s, r) => s + r.pentadbiran, 0),
-        AM: filtered.reduce((s, r) => s + r.am, 0)
-      };
+      const cat = { Mal: 0, Jenayah: 0, Sulh: 0, BSK: 0, Pentadbiran: 0, AM: 0 };
+      filtered.forEach(r => { cat.Mal += r.mal; cat.Jenayah += r.jenayah; cat.Sulh += r.sulh; cat.BSK += r.bsk; cat.Pentadbiran += r.pentadbiran; cat.AM += r.am; });
       if (charts.pie) charts.pie.destroy();
       charts.pie = new Chart(document.getElementById('pieChart'), {
-        type: 'doughnut',
-        data: {
-          labels: Object.keys(cat),
-          datasets: [{ data: Object.values(cat), backgroundColor: ['#1e3a8a','#059669','#d97706','#7c3aed','#db2777','#0891b2'] }]
-        },
+        type: 'doughnut', data: { labels: Object.keys(cat), datasets: [{ data: Object.values(cat), backgroundColor: ['#1e3a8a','#059669','#d97706','#7c3aed','#db2777','#0891b2'] }] },
         options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
       });
 
-      // 3. Line Chart Trend Bulanan
       const mAP = SENARAI_BULAN.map(b => filtered.filter(r => r.bulan === b).reduce((s, r) => s + r.jumlah_ap, 0));
       const mPel = SENARAI_BULAN.map(b => filtered.filter(r => r.bulan === b).reduce((s, r) => s + r.jumlah_pelupusan, 0));
       if (charts.line) charts.line.destroy();
       charts.line = new Chart(document.getElementById('lineChart'), {
-        type: 'line',
-        data: {
-          labels: SENARAI_BULAN,
-          datasets: [
-            { label: 'Pelupusan', data: mPel, borderColor: '#059669', tension: 0.3 },
-            { label: 'AP', data: mAP, borderColor: '#1e3a8a', tension: 0.3 }
-          ]
-        },
+        type: 'line', data: { labels: SENARAI_BULAN, datasets: [{ label: 'Pelupusan', data: mPel, borderColor: '#059669', tension: 0.3 }, { label: 'AP', data: mAP, borderColor: '#1e3a8a', tension: 0.3 }] },
         options: { responsive: true, plugins: { legend: { position: 'bottom' } } }
       });
     }
 
-    // ========================================================
-    // PENGURUSAN PENGGUNA (ADMIN)
-    // ========================================================
-    function toggleUserStateSelect() {
-      const role = document.getElementById('uPeranan').value;
-      document.getElementById('uNegeri').disabled = (role === 'Admin');
-    }
+    function toggleUserStateSelect() { document.getElementById('uNegeri').disabled = (document.getElementById('uPeranan').value === 'Admin'); }
 
     document.getElementById('userForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const data = {
-        nama: document.getElementById('uNama').value.trim(),
-        email: document.getElementById('uEmail').value.trim(),
-        password: document.getElementById('uPassword').value.trim(),
-        peranan: document.getElementById('uPeranan').value,
-        negeri: document.getElementById('uNegeri').value
-      };
-      const res = await callAPI({ action: 'saveUser', data }, "Mendaftar pengguna...");
-      if (res.status === 'success') {
-        showToast(res.message);
-        document.getElementById('userForm').reset();
-        await refreshData();
-      } else {
-        showToast(res.message || "Gagal mendaftar pengguna.", true);
-      }
+      const res = await callAPI({
+        action: 'saveUser',
+        data: { nama: document.getElementById('uNama').value.trim(), email: document.getElementById('uEmail').value.trim(), password: document.getElementById('uPassword').value.trim(), peranan: document.getElementById('uPeranan').value, negeri: document.getElementById('uNegeri').value }
+      }, "Mendaftar...");
+      if (res.status === 'success') { showToast(res.message); document.getElementById('userForm').reset(); await refreshData(); }
+      else showToast(res.message || "Gagal.", true);
     });
 
     function renderUsersTable() {
-      const tbody = document.getElementById('usersTableBody');
-      tbody.innerHTML = allUsers.map(u => `
+      document.getElementById('usersTableBody').innerHTML = allUsers.map(u => `
         <tr class="hover:bg-slate-50">
-          <td class="p-3 font-medium">${u.nama}</td>
-          <td class="p-3">${u.email}</td>
+          <td class="p-3 font-medium">${u.nama}</td><td class="p-3">${u.email}</td>
           <td class="p-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${u.peranan === 'Admin' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-700'}">${u.peranan}</span></td>
           <td class="p-3">${u.negeri}</td>
-          <td class="p-3 text-center">
-            <button onclick="deleteUser('${u.id}')" class="text-red-600 hover:underline font-semibold">Padam</button>
-          </td>
+          <td class="p-3 text-center"><button onclick="deleteUser('${u.id}')" class="text-red-600 hover:underline font-semibold">Padam</button></td>
         </tr>
       `).join('');
     }
 
     async function deleteUser(id) {
       if (!confirm("Padam pengguna ini?")) return;
-      const res = await callAPI({ action: 'deleteUser', id }, "Memadam pengguna...");
-      if (res.status === 'success') {
-        showToast(res.message);
-        await refreshData();
-      } else {
-        showToast(res.message, true);
-      }
+      const res = await callAPI({ action: 'deleteUser', id }, "Memadam...");
+      if (res.status === 'success') { showToast(res.message); await refreshData(); }
+      else showToast(res.message, true);
     }
 
-    // MULA
     initDropdowns();
-    const savedSession = sessionStorage.getItem('epelupusan_user');
-    if (savedSession) {
-      currentUser = JSON.parse(savedSession);
-      initApp();
-    }
+    const saved = sessionStorage.getItem('epelupusan_user');
+    if (saved) { currentUser = JSON.parse(saved); initApp(); }
   </script>
 </body>
 </html>
